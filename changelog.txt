@@ -1,3 +1,10 @@
+= 3.21.9 =
+* Added a "Choose from Existing Collections" link to the design page, for adding a design to a collection with one click.
+* Fixed tags and collections not being saved when they were removed and added again, or when their name was part of another one on the design.
+* Fixed tag and collection names with an "&" showing as "&amp;" in the edit fields.
+* Fixed logged out visitors being able to rename guest designs.
+* The design page now uses the jQuery UI version that comes with WordPress.
+
 = 3.21.8 = 
 * Added support for Github to WP deployment
 
