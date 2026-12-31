@@ -7,16 +7,18 @@
     convertWarningsToExceptions="true"
 >
     <testsuites>
-        <testsuite>
+        <testsuite name="mystyle">
             <directory prefix="test-" suffix=".php">./tests/</directory>
         </testsuite>
     </testsuites>
-	<filter>
-		<whitelist processUncoveredFilesFromWhitelist="true">
+	<coverage processUncoveredFiles="true">
+		<include>
 			<directory suffix=".php">./includes</directory>
-		</whitelist>
-	</filter>
-	<log type="coverage-clover" target="clover.xml"/>
+		</include>
+		<report>
+			<clover outputFile="clover.xml"/>
+		</report>
+	</coverage>
     <php>
         <const name="DOING_PHPUNIT" value="1"/>
     </php>

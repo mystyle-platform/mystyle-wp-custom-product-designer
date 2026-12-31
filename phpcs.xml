@@ -8,41 +8,27 @@
 	<!-- Exclude paths -->
 	<exclude-pattern>vendor/*</exclude-pattern>
 	<exclude-pattern>coverage/*</exclude-pattern>
+	<exclude-pattern>node_modules/*</exclude-pattern>
 
 	<!-- Rules -->
 	<rule ref="PHPCompatibility">
-		<exclude name="PHPCompatibility.PHP.NewFunctions.hash_equalsFound" />
-		<exclude name="PHPCompatibility.PHP.NewInterfaces.jsonserializableFound" />
-		<exclude name="PHPCompatibility.PHP.NewKeywords.t_namespaceFound" />
 		<exclude-pattern>tests/</exclude-pattern>
 	</rule>
 
 	<rule ref="WordPress">
-		<exclude name="WordPress.VIP.DirectDatabaseQuery.NoCaching" />
-		<exclude name="WordPress.VIP.DirectDatabaseQuery.DirectQuery" />
-		<exclude name="WordPress.VIP.DirectDatabaseQuery.SchemaChange" />
-		<exclude name="WordPress.VIP.FileSystemWritesDisallow.file_ops_fwrite" />
-		<exclude name="WordPress.VIP.OrderByRand" />
-		<exclude name="WordPress.VIP.RestrictedFunctions" />
-		<exclude name="WordPress.VIP.RestrictedVariables.user_meta__wpdb__usermeta" />
-		<exclude name="WordPress.VIP.PostsPerPage.posts_per_page_posts_per_page" />
-		<exclude name="WordPress.VIP.RestrictedVariables.cache_constraints___COOKIE" />
-		<exclude name="WordPress.VIP.RestrictedVariables.cache_constraints___SERVER__REMOTE_ADDR__" />
+		<exclude name="WordPress.DB.DirectDatabaseQuery.NoCaching" />
+		<exclude name="WordPress.DB.DirectDatabaseQuery.DirectQuery" />
+		<exclude name="WordPress.DB.DirectDatabaseQuery.SchemaChange" />
+		<exclude name="WordPress.WP.AlternativeFunctions.file_system_operations_fwrite" />
 	</rule>
-	<rule ref="WordPress.VIP.ValidatedSanitizedInput" />
-	<rule ref="WordPress.VIP.SessionVariableUsage.SessionVarsProhibited">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
-	<rule ref="WordPress.VIP.SuperGlobalInputUsage.AccessDetected">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
-	<rule ref="WordPress.XSS.EscapeOutput"/>
 	<rule ref="WordPress.WP.I18n">
 		<properties>
-			<property name="text_domain" type="array" value="mystyle" />
+			<property name="text_domain" type="array">
+				<element value="mystyle" />
+			</property>
 		</properties>
 	</rule>
-	<rule ref="WordPress.WP.PreparedSQL.NotPrepared">
+	<rule ref="WordPress.DB.PreparedSQL.NotPrepared">
 		<exclude-pattern>tests/*</exclude-pattern>
 	</rule>
 	<rule ref="WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet">
@@ -56,7 +42,7 @@
 		<exclude-pattern>includes/**/abstract-*.php</exclude-pattern>
 		<exclude-pattern>tests/*</exclude-pattern>
 	</rule>
-	<rule ref="WordPress.CSRF.NonceVerification.NoNonceVerification">
+	<rule ref="WordPress.Security.NonceVerification">
 		<exclude-pattern>tests/*</exclude-pattern>
 	</rule>
 	<rule ref="Generic.Commenting">
@@ -68,10 +54,6 @@
 		<exclude name="Squiz.Commenting.PostStatementComment" />
 	</rule>
 	<rule ref="PEAR.Functions.FunctionCallSignature.EmptyLine" />
-	<rule ref="WordPress.Files.FileName.NotHyphenatedLowercase" />
-	<rule ref="PHPCompatibility.PHP.NewLanguageConstructs.t_ns_separatorFound" />
-	<rule ref="PHPCompatibility.PHP.NewFunctions.array_columnFound" />
-	<rule ref="PHPCompatibility.PHP.NewClosure.Found" />
 	<rule ref="WordPress.Files.FileName.NotHyphenatedLowercase" />
 
 </ruleset>

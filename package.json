@@ -8,27 +8,24 @@
     "url": "https://github.com/mystyle-platform/mystyle-wp-custom-product-designer.git"
   },
   "license": "GPL-3.0+",
-  "main": "gulpfile.js",
   "scripts": {
-    "lint": "gulp lint",
-    "test": "karma start",
-    "test-single-run": "karma start --single-run"
+    "lint": "npm run lint:js && npm run lint:css",
+    "lint:js": "eslint .",
+    "lint:js:fix": "eslint . --fix",
+    "lint:css": "stylelint \"assets/css/*.css\"",
+    "test": "node --test \"javascript-tests/*.js\""
   },
   "devDependencies": {
-    "chai": "^4.2.0",
-    "eslint-config-wordpress": "^2.0.0",
-    "gulp": "^4.0.0",
-    "gulp-cli": "^2.0.1",
-    "gulp-eslint": "^5.0.0",
-    "gulp-if": "^2.0.2",
-    "gulp-stylelint": "^8.0.0",
-    "karma": "^6.4.1",
-    "karma-chai": "^0.1.0",
-    "karma-mocha": "^2.0.1",
-    "karma-phantomjs-launcher": "^1.0.4",
-    "karma-spec-reporter": "^0.0.32",
-    "mocha": "^10.2.0",
-    "stylelint": "^9.10.1",
-    "stylelint-config-wordpress": "^13.1.0"
+    "@stylistic/eslint-plugin": "^6.1.2",
+    "@wordpress/stylelint-config": "^28.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "jquery": "^3.7.1",
+    "jsdom": "^31.3.0",
+    "stylelint": "^18.3.0"
+  },
+  "private": true,
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   }
 }

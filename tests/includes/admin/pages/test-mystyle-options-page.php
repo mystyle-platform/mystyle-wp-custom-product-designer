@@ -25,9 +25,9 @@ class MyStyleOptionsPageTest extends WP_UnitTestCase {
 	 * Note: we need our tables because some of the functions here invoke hooks
 	 * that need the tables.
 	 */
-	public function setUp() {
+	public function set_up() {
 		// Perform the actual task according to parent class.
-		parent::setUp();
+		parent::set_up();
 		// Remove filters that will create temporary tables. So that permanent
 		// tables will be created.
 		remove_filter( 'query', array( $this, '_create_temporary_tables' ) );
@@ -42,10 +42,10 @@ class MyStyleOptionsPageTest extends WP_UnitTestCase {
 	 *
 	 * @global $wpdb
 	 */
-	public function tearDown() {
+	public function tear_down() {
 		global $wpdb;
 		// Perform the actual task according to parent class.
-		parent::tearDown();
+		parent::tear_down();
 
 		// Drop the tables that we created.
 		$wpdb->query( 'DROP TABLE IF EXISTS ' . MyStyle_Design::get_table_name() );
@@ -93,16 +93,16 @@ class MyStyleOptionsPageTest extends WP_UnitTestCase {
 		ob_end_clean();
 
 		// Assert that the mystyle_options hidden field is registered/rendered.
-		$this->assertContains( "value='mystyle_options'", $outbound );
+		$this->assertStringContainsString( "value='mystyle_options'", $outbound );
 
 		// Assert that the action field is registered/rendered.
-		$this->assertContains( '<input type="hidden" name="action" value="update" />', $outbound );
+		$this->assertStringContainsString( '<input type="hidden" name="action" value="update" />', $outbound );
 
 		// Assert that the _secret_wpnonce field is registered/rendered.
-		$this->assertContains( '<input type="hidden" id="_wpnonce" name="_wpnonce"', $outbound );
+		$this->assertStringContainsString( '<input type="hidden" id="_wpnonce" name="_wpnonce"', $outbound );
 
 		// Assert taht the _wp_http_referer field is registered/rendered.
-		$this->assertContains( '<input type="hidden" name="_wp_http_referer"', $outbound );
+		$this->assertStringContainsString( '<input type="hidden" name="_wp_http_referer"', $outbound );
 	}
 
 	/**
@@ -121,10 +121,10 @@ class MyStyleOptionsPageTest extends WP_UnitTestCase {
 		ob_end_clean();
 
 		// Assert that the api key field is registered/rendered.
-		$this->assertContains( 'name="mystyle_options[api_key]"', $outbound );
+		$this->assertStringContainsString( 'name="mystyle_options[api_key]"', $outbound );
 
 		// Assert that the secret field is registered/rendered.
-		$this->assertContains( 'name="mystyle_options[secret]"', $outbound );
+		$this->assertStringContainsString( 'name="mystyle_options[secret]"', $outbound );
 	}
 
 	/**
@@ -144,7 +144,7 @@ class MyStyleOptionsPageTest extends WP_UnitTestCase {
 		ob_end_clean();
 
 		// Assert that the enable_flash field is registered/rendered.
-		$this->assertContains( '<input type="checkbox" id="mystyle_enable_flash" name="mystyle_options[enable_flash]" value="1"  />', $outbound );
+		$this->assertStringContainsString( '<input type="checkbox" id="mystyle_enable_flash" name="mystyle_options[enable_flash]" value="1"  />', $outbound );
 	}
 
 	/**
@@ -158,7 +158,7 @@ class MyStyleOptionsPageTest extends WP_UnitTestCase {
 		$mystyle_options_page->render_page();
 		$outbound = ob_get_contents();
 		ob_end_clean();
-		$this->assertContains( 'MyStyle Settings', $outbound );
+		$this->assertStringContainsString( 'MyStyle Settings', $outbound );
 	}
 
 	/**
@@ -217,7 +217,7 @@ class MyStyleOptionsPageTest extends WP_UnitTestCase {
 		$mystyle_options_page->render_access_section_text();
 		$outbound = ob_get_contents();
 		ob_end_clean();
-		$this->assertContains( 'MyStyle License', $outbound );
+		$this->assertStringContainsString( 'MyStyle License', $outbound );
 	}
 
 	/**
@@ -231,7 +231,7 @@ class MyStyleOptionsPageTest extends WP_UnitTestCase {
 		$mystyle_options_page->render_api_key();
 		$outbound = ob_get_contents();
 		ob_end_clean();
-		$this->assertContains( 'MyStyle API Key', $outbound );
+		$this->assertStringContainsString( 'MyStyle API Key', $outbound );
 	}
 
 	/**
@@ -245,7 +245,7 @@ class MyStyleOptionsPageTest extends WP_UnitTestCase {
 		$mystyle_options_page->render_secret();
 		$outbound = ob_get_contents();
 		ob_end_clean();
-		$this->assertContains( 'MyStyle Secret', $outbound );
+		$this->assertStringContainsString( 'MyStyle Secret', $outbound );
 	}
 
 	/**
@@ -259,7 +259,7 @@ class MyStyleOptionsPageTest extends WP_UnitTestCase {
 		$mystyle_options_page->render_advanced_section_text();
 		$outbound = ob_get_contents();
 		ob_end_clean();
-		$this->assertContains( 'For advanced users only.', $outbound );
+		$this->assertStringContainsString( 'For advanced users only.', $outbound );
 	}
 
 	/**
@@ -273,7 +273,7 @@ class MyStyleOptionsPageTest extends WP_UnitTestCase {
 		$mystyle_options_page->render_enable_flash();
 		$outbound = ob_get_contents();
 		ob_end_clean();
-		$this->assertContains( 'Use the Flash version', $outbound );
+		$this->assertStringContainsString( 'Use the Flash version', $outbound );
 	}
 
 	/**
@@ -577,7 +577,7 @@ class MyStyleOptionsPageTest extends WP_UnitTestCase {
 		$mystyle_options_page->render_hide_customize_title();
 		$output = ob_get_contents();
 		ob_end_clean();
-		$this->assertContains( 'Hide the page title', $output );
+		$this->assertStringContainsString( 'Hide the page title', $output );
 	}
 
 	/**
@@ -591,7 +591,7 @@ class MyStyleOptionsPageTest extends WP_UnitTestCase {
 		$mystyle_options_page->render_design_profile_page_show_add_to_cart();
 		$output = ob_get_contents();
 		ob_end_clean();
-		$this->assertContains(
+		$this->assertStringContainsString(
 			'Show the Add to Cart button on Design Profile pages',
 			$output
 		);
@@ -608,7 +608,7 @@ class MyStyleOptionsPageTest extends WP_UnitTestCase {
 		$mystyle_options_page->render_customize_page_disable_viewport_rewrite();
 		$output = ob_get_contents();
 		ob_end_clean();
-		$this->assertContains( 'control the viewport yourself', $output );
+		$this->assertStringContainsString( 'control the viewport yourself', $output );
 	}
 
 }

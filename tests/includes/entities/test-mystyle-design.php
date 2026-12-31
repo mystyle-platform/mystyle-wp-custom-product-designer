@@ -333,10 +333,10 @@ class MyStyleDesignTest extends WP_UnitTestCase {
 		$url = $design->get_reload_url();
 
 		// Assert that the expected page_id parameter is included in the url.
-		$this->assertContains( 'page_id=' . MyStyle_Customize_Page::get_id(), $url );
+		$this->assertStringContainsString( 'page_id=' . MyStyle_Customize_Page::get_id(), $url );
 
 		// Assert that the expected design_id parameter is included in the url.
-		$this->assertContains( 'design_id=' . $design->get_design_id(), $url );
+		$this->assertStringContainsString( 'design_id=' . $design->get_design_id(), $url );
 	}
 
 	/**
@@ -364,10 +364,10 @@ class MyStyleDesignTest extends WP_UnitTestCase {
 		$url = $design->get_add_to_cart_url();
 
 		// Assert that the expected product_id parameter is included in the url.
-		$this->assertContains( 'add-to-cart=' . $product_id, $url );
+		$this->assertStringContainsString( 'add-to-cart=' . $product_id, $url );
 
 		// Assert that the expected design_id parameter is included in the url.
-		$this->assertContains( 'design_id=' . $design_id, $url );
+		$this->assertStringContainsString( 'design_id=' . $design_id, $url );
 	}
 
 	/**

@@ -23,9 +23,9 @@ class MyStyleCartTest extends WP_UnitTestCase {
 	 * Overwrite the setUp function so that our custom tables will be persisted
 	 * to the test database.
 	 */
-	public function setUp() {
+	public function set_up() {
 		// Perform the actual task according to parent class.
-		parent::setUp();
+		parent::set_up();
 
 		// Create the tables.
 		MyStyle_Install::create_tables();
@@ -36,10 +36,10 @@ class MyStyleCartTest extends WP_UnitTestCase {
 	 *
 	 * @global $wpdb;
 	 */
-	public function tearDown() {
+	public function tear_down() {
 		global $wpdb;
 		// Perform the actual task according to parent class.
-		parent::tearDown();
+		parent::tear_down();
 
 		// Drop the tables that we created.
 		$wpdb->query( 'DROP TABLE IF EXISTS ' . MyStyle_Design::get_table_name() );
@@ -142,7 +142,7 @@ class MyStyleCartTest extends WP_UnitTestCase {
 		$text = MyStyle_Cart::get_instance()->filter_cart_button_text( 'Add to Cart' );
 
 		// Assert that the expected text is returned.
-		$this->assertContains( 'Add to Cart', $text );
+		$this->assertStringContainsString( 'Add to Cart', $text );
 	}
 
 	/**
@@ -165,7 +165,7 @@ class MyStyleCartTest extends WP_UnitTestCase {
 		$text = MyStyle_Cart::get_instance()->filter_cart_button_text( 'Add to Cart' );
 
 		// Assert that the expected text is returned.
-		$this->assertContains( 'Customize', $text );
+		$this->assertStringContainsString( 'Customize', $text );
 	}
 
 	/**
@@ -185,7 +185,7 @@ class MyStyleCartTest extends WP_UnitTestCase {
 		$text = MyStyle_Cart::get_instance()->filter_add_to_cart_handler( 'test_handler', $product );
 
 		// Assert that the expected text is returned.
-		$this->assertContains( 'test_handler', $text );
+		$this->assertStringContainsString( 'test_handler', $text );
 	}
 
 	/**
@@ -203,7 +203,7 @@ class MyStyleCartTest extends WP_UnitTestCase {
 
 		$html = MyStyle_Cart::get_instance()->loop_add_to_cart_link( $link, $product );
 
-		$this->assertContains( $link, $html );
+		$this->assertStringContainsString( $link, $html );
 	}
 
 	/**
@@ -270,7 +270,7 @@ class MyStyleCartTest extends WP_UnitTestCase {
 		$html = $mystyle_cart->loop_add_to_cart_link( $link, $product );
 
 		// Assert that the link is returned unmodified.
-		$this->assertContains( $link, $html );
+		$this->assertStringContainsString( $link, $html );
 	}
 
 	/**
@@ -360,7 +360,7 @@ class MyStyleCartTest extends WP_UnitTestCase {
 		$mystyle_cart = MyStyle_Cart::get_instance();
 		$new_image    = $mystyle_cart->modify_cart_item_thumbnail( $get_image, $cart_item, $cart_item_key );
 
-		$this->assertContains( 'http://www.example.com/example.jpg', $new_image );
+		$this->assertStringContainsString( 'http://www.example.com/example.jpg', $new_image );
 	}
 
 	/**

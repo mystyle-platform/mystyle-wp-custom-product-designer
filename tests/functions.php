@@ -18,7 +18,10 @@ function get_function_names( $reg_array_1 ) {
 	$function_names = array();
 	foreach ( $reg_array_1 as $reg_array_2 ) {
 		foreach ( $reg_array_2 as $reg_array_3 ) {
-			$function_names[] = $reg_array_3['function'][1];
+			// Skip closures and plain function names, only methods are arrays.
+			if ( is_array( $reg_array_3['function'] ) ) {
+				$function_names[] = $reg_array_3['function'][1];
+			}
 		}
 	}
 	return $function_names;

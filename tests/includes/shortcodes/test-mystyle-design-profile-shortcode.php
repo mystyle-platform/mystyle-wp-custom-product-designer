@@ -21,9 +21,9 @@ class MyStyleDesignProfileShortcodeTest extends WP_UnitTestCase {
 	 * Overwrite the setUp function so that our custom tables will be persisted
 	 * to the test database.
 	 */
-	public function setUp() {
+	public function set_up() {
 		// Perform the actual task according to parent class.
-		parent::setUp();
+		parent::set_up();
 		// Remove filters that will create temporary tables. So that permanent
 		// tables will be created.
 		remove_filter( 'query', array( $this, '_create_temporary_tables' ) );
@@ -36,10 +36,10 @@ class MyStyleDesignProfileShortcodeTest extends WP_UnitTestCase {
 	/**
 	 * Overwrite the tearDown function to remove our custom tables.
 	 */
-	public function tearDown() {
+	public function tear_down() {
 		global $wpdb;
 		// Perform the actual task according to parent class.
-		parent::tearDown();
+		parent::tear_down();
 
 		// Drop the tables that we created.
 		$wpdb->query( 'DROP TABLE IF EXISTS ' . MyStyle_Design::get_table_name() );
@@ -89,7 +89,7 @@ class MyStyleDesignProfileShortcodeTest extends WP_UnitTestCase {
 		$output = MyStyle_Design_Profile_Shortcode::output();
 
 		// Assert that the output includes an img tag.
-		$this->assertContains( '<img', $output );
+		$this->assertStringContainsString( '<img', $output );
 	}
 
 	/**
@@ -136,8 +136,8 @@ class MyStyleDesignProfileShortcodeTest extends WP_UnitTestCase {
 		$output = MyStyle_Design_Profile_Shortcode::output();
 
 		// Assert that the output is as expected.
-		$this->assertContains( 'mystyle-design-profile-index-wrapper', $output );
-		$this->assertContains( 'Custom Test Product <span>1</span>', $output );
+		$this->assertStringContainsString( 'mystyle-design-profile-index-wrapper', $output );
+		$this->assertStringContainsString( 'Custom Test Product <span>1</span>', $output );
 	}
 
 	/**
@@ -166,7 +166,7 @@ class MyStyleDesignProfileShortcodeTest extends WP_UnitTestCase {
 		$output = MyStyle_Design_Profile_Shortcode::output();
 
 		// Assert that the output includes includes 'Design Not Found'.
-		$this->assertContains( 'Design not found', $output );
+		$this->assertStringContainsString( 'Design not found', $output );
 	}
 
 	/**
@@ -214,7 +214,7 @@ class MyStyleDesignProfileShortcodeTest extends WP_UnitTestCase {
 		$output = MyStyle_Design_Profile_Shortcode::output();
 
 		// Assert that the output includes the custom title as expected.
-		$this->assertContains( 'Test Title', $output );
+		$this->assertStringContainsString( 'Test Title', $output );
 	}
 
 }

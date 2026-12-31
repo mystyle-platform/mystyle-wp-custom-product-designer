@@ -47,7 +47,7 @@ class MyStyleNoticeControllerTest extends WP_UnitTestCase {
 		$outbound = ob_get_contents();
 		ob_end_clean();
 
-		$this->assertContains( 'MyStyle', $outbound );
+		$this->assertStringContainsString( 'MyStyle', $outbound );
 	}
 
 	/**

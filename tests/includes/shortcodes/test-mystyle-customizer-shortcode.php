@@ -31,7 +31,7 @@ class MyStyleCustomizerShortcodeTest extends WP_UnitTestCase {
 		$modified_args = MyStyle_Customizer_Shortcode::modify_woocommerce_shortcode_products_query( $args );
 
 		// Assert that the modified args include the mystyle_enabled meta key.
-		$this->assertContains( '_mystyle_enabled', $modified_args['meta_query'][0]['key'] );
+		$this->assertStringContainsString( '_mystyle_enabled', $modified_args['meta_query'][0]['key'] );
 	}
 
 	/**
@@ -57,11 +57,11 @@ class MyStyleCustomizerShortcodeTest extends WP_UnitTestCase {
 		$output = MyStyle_Customizer_Shortcode::output();
 
 		// Assert that the output includes the customizer-wrapper.
-		$this->assertContains( '<div id="customizer-wrapper">', $output );
+		$this->assertStringContainsString( '<div id="customizer-wrapper">', $output );
 
 		// Assert that the expected passthru is included.
 		$expected_passthru = '"passthru": [{"fieldName": "h", "fieldValue": "' . $passthru . '"';
-		$this->assertContains( $expected_passthru, $output );
+		$this->assertStringContainsString( $expected_passthru, $output );
 	}
 
 	/**
@@ -73,7 +73,7 @@ class MyStyleCustomizerShortcodeTest extends WP_UnitTestCase {
 		$output = MyStyle_Customizer_Shortcode::output();
 
 		// Assert that the output includes an iframe tag.
-		$this->assertContains( 'Sorry, no products are currently available for customization.', $output );
+		$this->assertStringContainsString( 'Sorry, no products are currently available for customization.', $output );
 	}
 
 	/**
@@ -89,7 +89,7 @@ class MyStyleCustomizerShortcodeTest extends WP_UnitTestCase {
 		$output = MyStyle_Customizer_Shortcode::output();
 
 		// Assert that the output includes the customizer-wrapper.
-		$this->assertContains( '<div id="customizer-wrapper">', $output );
+		$this->assertStringContainsString( '<div id="customizer-wrapper">', $output );
 
 		// Build the expected passthru.
 		$passthru          = base64_encode(
@@ -105,7 +105,7 @@ class MyStyleCustomizerShortcodeTest extends WP_UnitTestCase {
 		$expected_passthru = '"passthru": [{"fieldName": "h", "fieldValue": "' . $passthru . '"}]';
 
 		// Assert that the expected passthru is included.
-		$this->assertContains( $expected_passthru, $output );
+		$this->assertStringContainsString( $expected_passthru, $output );
 	}
 
 	/**
@@ -114,7 +114,7 @@ class MyStyleCustomizerShortcodeTest extends WP_UnitTestCase {
 	 * MyStyle_Bad_Request_Exception.
 	 */
 	public function test_output_with_settings_param_with_non_permitted_redirect_url() {
-		$this->setExpectedException( 'MyStyle_Bad_Request_Exception' );
+		$this->expectException( 'MyStyle_Bad_Request_Exception' );
 
 		// Mock the GET params.
 		$_GET['product_id'] = 1;
@@ -145,11 +145,11 @@ class MyStyleCustomizerShortcodeTest extends WP_UnitTestCase {
 		$output = MyStyle_Customizer_Shortcode::output();
 
 		// Assert that the output includes the customizer-wrapper.
-		$this->assertContains( '<div id="customizer-wrapper">', $output );
+		$this->assertStringContainsString( '<div id="customizer-wrapper">', $output );
 
 		// Assert that the expected passthru is included.
 		$expected_passthru = '"passthru": "' . $passthru . '"';
-		$this->assertContains( $expected_passthru, $output );
+		$this->assertStringContainsString( $expected_passthru, $output );
 	}
 
 	/**
@@ -193,11 +193,11 @@ class MyStyleCustomizerShortcodeTest extends WP_UnitTestCase {
 		$output = MyStyle_Customizer_Shortcode::output();
 
 		// Assert that the output includes the customizer-wrapper.
-		$this->assertContains( '<div id="customizer-wrapper">', $output );
+		$this->assertStringContainsString( '<div id="customizer-wrapper">', $output );
 
 		// Assert that the expected passthru is included.
 		$expected_passthru = '"passthru": [{"fieldName": "h", "fieldValue": "' . $passthru . '"}]';
-		$this->assertContains( $expected_passthru, $output );
+		$this->assertStringContainsString( $expected_passthru, $output );
 	}
 
 }
