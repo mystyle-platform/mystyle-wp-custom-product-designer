@@ -2,9 +2,19 @@
 
     var designTags, designTagStatus;
     var designCollections, designCollectionStatus;
+    var decodeEntities, updateCollectionChoices;
+    var tagsLoaded = false;
+    var collectionsLoaded = false;
 
-    designTags = ( window.designTags || '' );
-    designCollections = ( window.designCollections || '' );
+    // Term names come from WordPress with HTML entities (ex: "Cats &amp; Dogs").
+    decodeEntities = function( text ) {
+        var textarea = document.createElement( 'textarea' );
+        textarea.innerHTML = text;
+        return textarea.value;
+    };
+
+    designTags = decodeEntities( window.designTags || '' );
+    designCollections = decodeEntities( window.designCollections || '' );
 
     designTagStatus = function( status ) {
         var text, color;
@@ -50,6 +60,17 @@
         setTimeout( function() {
             $( '.design-collection-status' ).fadeOut();
         }, 3000 );
+    };
+
+    // Disables the choices that the design is already in.
+    updateCollectionChoices = function() {
+        var selected = $.map( $( '.edit-design-collection-input' ).tokenfield( 'getTokens' ), function( token ) {
+            return token.value;
+        });
+
+        $( '.design-collection-choice' ).each( function() {
+            $( this ).prop( 'disabled', -1 !== $.inArray( $( this ).text(), selected ) );
+        });
     };
 
     $( window ).ready( function() {
@@ -102,7 +123,8 @@
             .on( 'tokenfield:createdtoken', function( e ) {
                 var tag, postData;
 
-                if ( ! designTags.includes( e.attrs.value ) ) {
+                // Skip the tags that the design already had when the page loaded.
+                if ( tagsLoaded ) {
 
                     // Save to WP via AJAX.
                     tag = e.attrs.value;
@@ -155,6 +177,7 @@
                         delay: 100
                     }
                 });
+                tagsLoaded = true;
             });
         
         
@@ -171,7 +194,8 @@
             .on( 'tokenfield:createdtoken', function( e ) {
                 var collection, postData;
 
-                if ( ! designCollections.includes( e.attrs.value ) ) {
+                // Skip the collections that the design already had when the page loaded.
+                if ( collectionsLoaded ) {
 
                     // Save to WP via AJAX.
                     collection = e.attrs.value;
@@ -224,7 +248,47 @@
                         delay: 100
                     }
                 });
+                collectionsLoaded = true;
             });
+
+        // List of all collections to choose from.
+        $( '.edit-design-collection-input' ).on( 'tokenfield:createdtoken tokenfield:removedtoken', updateCollectionChoices );
+
+        $( '.design-collection-choices-toggle' ).click( function( e ) {
+            var toggle = $( this );
+            var choices = $( '.design-collection-choices' );
+            var isOpen = 'true' === toggle.attr( 'aria-expanded' );
+
+            e.preventDefault();
+
+            toggle.attr( 'aria-expanded', String( ! isOpen ) );
+            if ( isOpen ) {
+                choices.hide();
+                return;
+            }
+
+            choices.empty().css( 'display', 'flex' );
+
+            $.get( mystyle_wp.ajaxurl, { // eslint-disable-line camelcase
+                'action': 'mystyle_design_collection_list'
+            }).done( function( response ) {
+                choices.empty();
+                if ( ! response.data.length ) {
+                    choices.text( choices.data( 'empty-text' ) );
+                    return;
+                }
+                $.each( response.data, function( index, name ) {
+                    $( '<button type="button" class="design-collection-choice"/>' ).text( decodeEntities( name ) ).appendTo( choices );
+                });
+                updateCollectionChoices();
+            }).fail( function() {
+                choices.text( choices.data( 'error-text' ) );
+            });
+        });
+
+        $( '.design-collection-choices' ).on( 'click', '.design-collection-choice', function() {
+            $( '.edit-design-collection-input' ).tokenfield( 'createToken', $( this ).text() );
+        });
         
         
         //Change deign permissions

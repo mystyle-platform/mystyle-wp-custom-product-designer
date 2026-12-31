@@ -36,6 +36,7 @@ class MyStyle_Ajax {
 			'design_tag_add',
 			'design_tag_remove',
             'design_collection_search',
+			'design_collection_list',
 			'design_collection_add',
 			'design_collection_remove',
 		);
@@ -208,6 +209,13 @@ class MyStyle_Ajax {
 		$results = MyStyle_Design_Collection_Taxonomy::search( $s );
 
 		wp_send_json_success( $results );
+	}
+
+	/**
+	 * List all of the design collections.
+	 */
+	public function design_collection_list() {
+		wp_send_json_success( MyStyle_Design_Collection_Taxonomy::get_all_names() );
 	}
 
 	/**

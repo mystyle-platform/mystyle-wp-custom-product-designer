@@ -110,6 +110,25 @@ class MyStyle_Design_Collection_Taxonomy {
 	}
 
 	/**
+	 * Static function that returns the names of all design collections, in
+	 * alphabetical order.
+	 *
+	 * @return array Returns an array of collection names.
+	 */
+	public static function get_all_names() {
+		$names = get_terms(
+			array(
+				'taxonomy'   => MYSTYLE_COLLECTION_NAME,
+				'fields'     => 'names',
+				'orderby'    => 'name',
+				'hide_empty' => false,
+			)
+		);
+
+		return is_wp_error( $names ) ? array() : $names;
+	}
+
+	/**
 	 * Resets the singleton instance. This is used during testing if we want to
 	 * clear out the existing singleton instance.
 	 *

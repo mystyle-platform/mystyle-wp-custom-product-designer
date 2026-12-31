@@ -9,20 +9,23 @@ const { JSDOM } = require( 'jsdom' );
 const jquery = fs.readFileSync( require.resolve( 'jquery/dist/jquery.js' ), 'utf8' );
 
 /**
- * @param {string} script Name of the file in assets/js.
- * @param {string} body   HTML for the page body.
- * @param {string} url    Address of the simulated page.
+ * @param {string|string[]} scripts Name(s) of the files in assets/js, in order.
+ * @param {string}          body    HTML for the page body.
+ * @param {string}          url     Address of the simulated page.
+ * @param {Object}          vars    Global variables to set before the scripts run.
  * @returns {Window} The page's window.
  */
-module.exports = function loadScript( script, body = '', url = 'https://example.com/' ) {
-	const file = path.join( __dirname, '../../assets/js', script );
+module.exports = function loadScript( scripts, body = '', url = 'https://example.com/', vars = {}) {
 	const { window } = new JSDOM( '<!DOCTYPE html><body>' + body + '</body>', {
 		runScripts: 'outside-only',
 		url
 	});
 
 	window.eval( jquery );
-	window.eval( fs.readFileSync( file, 'utf8' ) );
+	Object.assign( window, vars );
+	[].concat( scripts ).forEach( ( script ) => {
+		window.eval( fs.readFileSync( path.join( __dirname, '../../assets/js', script ), 'utf8' ) );
+	});
 
 	return window;
 };
