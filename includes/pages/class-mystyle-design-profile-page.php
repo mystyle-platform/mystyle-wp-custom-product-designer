@@ -586,24 +586,31 @@ class MyStyle_Design_Profile_Page {
 	 * @param MyStyle_Design $design The design being accessed.
 	 * @throws MyStyle_Unauthorized_Exception Throws a MyStyle_Unauthorized_Exception
 	 * if the user isn't authorized  to edit the design.
+	 * @throws MyStyle_Forbidden_Exception Throws a MyStyle_Forbidden_Exception
+	 * if the nonce is missing or invalid.
 	 */
 	private function handle_design_post_request( $design ) {
+		// Only the title form is handled here. The page's other forms post here
+		// too, but they don't change the design.
+		if ( ! isset( $_POST['ms_title'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			return;
+		}
+
 		// Throw exception if the user doesn't have access to edit the design.
 		if ( ! MyStyle_DesignManager::can_user_edit( $design, $this->user ) ) {
 			throw new MyStyle_Unauthorized_Exception( 'Access denied' );
 		}
 
 		// Verify the nonce.
-		wp_verify_nonce( sanitize_key( $_REQUEST['_wpnonce'] ), 'mystyle_design_edit_nonce' ); // phpcs:ignore WordPress.VIP.SuperGlobalInputUsage.AccessDetected, WordPress.VIP.ValidatedSanitizedInput.InputNotValidated
-
-		// Set the new title (if passed).
-		// phpcs:disable WordPress.VIP.SuperGlobalInputUsage.AccessDetected
-		if ( isset( $_POST['ms_title'] ) ) {
-			$design->set_title(
-				sanitize_text_field( wp_unslash( $_POST['ms_title'] ) )
-			);
+		$nonce = ( isset( $_REQUEST['_wpnonce'] ) ) ? sanitize_key( $_REQUEST['_wpnonce'] ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'mystyle_design_edit_nonce' ) ) {
+			throw new MyStyle_Forbidden_Exception( 'This page has expired. Please reload it and try again.' );
 		}
-		// phpcs:enable WordPress.VIP.SuperGlobalInputUsage.AccessDetected
+
+		// Set the new title.
+		$design->set_title(
+			sanitize_text_field( wp_unslash( $_POST['ms_title'] ) )
+		);
 
 		// Persist the design.
 		MyStyle_DesignManager::persist( $design );

@@ -94,6 +94,17 @@ class MyStyleDesignManagerTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Test that the can_user_edit function returns false when a logged out
+	 * visitor tries to edit a guest design (both have a user id of 0).
+	 */
+	public function test_can_user_edit_when_logged_out_and_guest_design() {
+		$design = MyStyle_MockDesign::get_mock_design( 1 );
+		$design->set_user_id( 0 );
+
+		$this->assertFalse( MyStyle_DesignManager::can_user_edit( $design, new WP_User() ) );
+	}
+
+	/**
 	 * Test that the can_user_edit function returns true when the passed user
 	 * has the administrator role/capability.
 	 */

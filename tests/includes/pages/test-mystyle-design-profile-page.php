@@ -273,6 +273,11 @@ class MyStyleDesignProfilePageTest extends WP_UnitTestCase {
 		// Create a design.
 		$design = MyStyle_MockDesign::get_mock_design( $design_id );
 
+		// Log in as the owner of the design.
+		$user_id = wp_create_user( 'designowner', 'testpassword', 'owner@example.com' );
+		wp_set_current_user( $user_id );
+		$design->set_user_id( $user_id );
+
 		// Persist the design.
 		MyStyle_DesignManager::persist( $design );
 
@@ -302,6 +307,64 @@ class MyStyleDesignProfilePageTest extends WP_UnitTestCase {
 
 		// Assert that the exception is null.
 		$this->assertEquals( null, $mystyle_design_profile_page->get_exception() );
+	}
+
+	/**
+	 * Test that the title isn't changed by requests that aren't allowed to.
+	 *
+	 * @param boolean $is_owner    True to post as the design's owner, false to
+	 *                             post to a guest design while logged out.
+	 * @param boolean $valid_nonce Whether or not to send a valid nonce.
+	 * @param string  $exception   The expected exception.
+	 * @global stdClass $post
+	 * @dataProvider rejected_title_changes
+	 */
+	public function test_init_rejects_title_change( $is_owner, $valid_nonce, $exception ) {
+		global $post;
+
+		$design_id = 1;
+
+		MyStyle_Design_Profile_Page::reset_instance();
+		MyStyle_Design_Profile_Page::create();
+
+		$user_id = 0;
+		if ( $is_owner ) {
+			$user_id = wp_create_user( 'designowner', 'testpassword', 'owner@example.com' );
+		}
+		wp_set_current_user( $user_id );
+
+		$design = MyStyle_MockDesign::get_mock_design( $design_id );
+		$design->set_user_id( $user_id );
+		$design->set_title( 'Original Title' );
+		MyStyle_DesignManager::persist( $design );
+
+		$_SERVER['REQUEST_URI']    = 'http://localhost/designs/' . $design_id;
+		$_SERVER['REQUEST_METHOD'] = 'POST';
+		$_POST['ms_title']         = 'Changed Title';
+		$_REQUEST['_wpnonce']      = $valid_nonce ? wp_create_nonce( 'mystyle_design_edit_nonce' ) : 'invalid';
+		$post                      = new stdClass();
+		$post->ID                  = MyStyle_Design_Profile_Page::get_id();
+
+		$page = MyStyle_Design_Profile_Page::get_instance();
+		$page->init();
+
+		$this->assertInstanceOf( $exception, $page->get_exception() );
+		$this->assertEquals(
+			'Original Title',
+			MyStyle_DesignManager::get( $design_id, null, null, true )->get_title()
+		);
+	}
+
+	/**
+	 * Data provider for test_init_rejects_title_change.
+	 *
+	 * @return array
+	 */
+	public function rejected_title_changes() {
+		return array(
+			'logged out, guest design' => array( false, true, 'MyStyle_Unauthorized_Exception' ),
+			'owner, bad nonce'         => array( true, false, 'MyStyle_Forbidden_Exception' ),
+		);
 	}
 
 	/**
