@@ -577,6 +577,37 @@ body.archive.tax-design_tag article {
 }
 /* stylelint-enable no-descending-specificity */
 
+/* Design collection choices */
+.design-collection-choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	max-height: 220px;
+	margin-top: 10px;
+	overflow-y: auto;
+}
+
+.design-collection-choice {
+	padding: 3px 10px;
+	border: solid 1px #ccc;
+	border-radius: 3px;
+	background: #ededed;
+	color: #333;
+	font-size: 12px;
+	line-height: 1.5;
+	cursor: pointer;
+}
+
+.design-collection-choice:hover,
+.design-collection-choice:focus {
+	background: #ddd;
+}
+
+.design-collection-choice:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
 .mystyle-sort {
     float: right ;
 }

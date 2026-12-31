@@ -207,4 +207,28 @@ class MyStyleAjaxTest extends WP_Ajax_UnitTestCase {
 		$this->assertEquals( $tag_name, $response->data->tag );
 	}
 
+	/**
+	 * Test that the design_collection_list function returns all of the
+	 * collections, including the ones that aren't used by any design.
+	 */
+	public function test_design_collection_list() {
+		$this->_setRole( 'subscriber' );
+
+		wp_insert_term( 'Sports', MYSTYLE_COLLECTION_NAME );
+		wp_insert_term( 'Animals', MYSTYLE_COLLECTION_NAME );
+
+		MyStyle_Ajax::get_instance();
+
+		try {
+			$this->_handleAjax( 'mystyle_design_collection_list' );
+		} catch ( WPAjaxDieContinueException $e ) {
+			unset( $e );
+		}
+
+		$response = json_decode( $this->_last_response );
+
+		$this->assertTrue( $response->success );
+		$this->assertEquals( array( 'Animals', 'Sports' ), $response->data );
+	}
+
 }

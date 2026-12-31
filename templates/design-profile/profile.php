@@ -137,6 +137,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<input type="submit" class="button" value="SAVE COLLECTIONS" />
 					</form>
 					<div class="design-collection-status"></div>
+					<a href="#design-collection-choices" class="design-collection-choices-toggle" role="button" aria-expanded="false" aria-controls="design-collection-choices"><?php esc_html_e( 'Choose from Existing Collections', 'mystyle' ); ?></a>
+					<div
+						id="design-collection-choices"
+						class="design-collection-choices"
+						data-empty-text="<?php esc_attr_e( 'There are no collections yet.', 'mystyle' ); ?>"
+						data-error-text="<?php esc_attr_e( 'The collections could not be loaded. Please try again.', 'mystyle' ); ?>"
+						style="display:none;"
+					></div>
 				</div>
 				<div class="edit-design-tags collections-present">
 					<strong>Add or Edit Design Tags</strong>
