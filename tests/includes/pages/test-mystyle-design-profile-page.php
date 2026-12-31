@@ -72,6 +72,43 @@ class MyStyleDesignProfilePageTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Test that the init function loads WordPress's own copy of jQuery UI (and
+	 * not a pinned one) when the user can edit the design.
+	 *
+	 * @global \stdClass $post
+	 */
+	public function test_init_uses_wordpress_jquery_ui_when_user_can_edit() {
+		global $post;
+
+		$design_id = 1;
+
+		// Create the Design Profile Page.
+		MyStyle_Design_Profile_Page::create();
+
+		// Log in as the owner of the design.
+		$user_id = wp_create_user( 'designowner', 'testpassword', 'owner@example.com' );
+		wp_set_current_user( $user_id );
+
+		// Create and persist the design.
+		$design = MyStyle_MockDesign::get_mock_design( $design_id );
+		$design->set_user_id( $user_id );
+		MyStyle_DesignManager::persist( $design );
+
+		// Mock the request for the design's profile page.
+		$_SERVER['REQUEST_URI'] = 'http://localhost/designs/' . $design_id;
+		$post                   = new stdClass();
+		$post->ID               = MyStyle_Design_Profile_Page::get_id();
+
+		// Create the page after logging in, so that it picks up the user.
+		$design_profile_page = new MyStyle_Design_Profile_Page();
+		$design_profile_page->init();
+
+		$this->assertTrue( wp_script_is( 'tokenfield', 'enqueued' ) );
+		$this->assertContains( 'jquery-ui-autocomplete', wp_scripts()->registered['tokenfield']->deps );
+		$this->assertFalse( wp_script_is( 'jquery-ui', 'enqueued' ) );
+	}
+
+	/**
 	 * Test the init function with.
 	 *
 	 * @global \stdClass $post
