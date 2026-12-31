@@ -6,7 +6,7 @@ Tags: customization, designer, personalization, product-preview, woocommerce, cu
 Requires at least: 3.3
 Tested up to: 6.9.4
 Requires PHP: 5.3
-Stable tag: 3.21.8
+Stable tag: 3.21.9
 
 The MyStyle Custom Product Designer allows your website visitors to design, customize & personalize, and purchase your WooCommerce products.
 
@@ -116,6 +116,13 @@ The MyStyle Custom Product Designer requires that you have WordPress with the Wo
 – displays a list of design collections with a few design thumbs per collection
 
 == Changelog ==
+= 3.21.9 =
+* Added a "Choose from Existing Collections" link to the design page, for adding a design to a collection with one click.
+* Fixed tags and collections not being saved when they were removed and added again, or when their name was part of another one on the design.
+* Fixed tag and collection names with an "&" showing as "&amp;" in the edit fields.
+* Fixed logged out visitors being able to rename guest designs.
+* The design page now uses the jQuery UI version that comes with WordPress.
+
 = 3.21.8 = 
 * Added support for Github to WP deployment
 
