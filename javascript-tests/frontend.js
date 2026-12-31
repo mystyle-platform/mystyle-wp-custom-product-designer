@@ -47,7 +47,7 @@ describe( 'design collection choices', () => {
 
 		$( '.design-collection-choices-toggle' ).trigger( 'click' );
 
-		const choices = $( '.design-collection-choice' ).get().map( ( el ) => [ el.textContent, el.disabled ]);
+		const choices = Array.from( $( '.design-collection-choice' ), ( el ) => [ el.textContent, el.disabled ]);
 
 		assert.deepEqual( choices, [ [ 'Cats & Dogs', true ], [ 'Dogs', false ], [ 'Sports', true ] ]);
 		assert.deepEqual( saved, []);
