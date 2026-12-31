@@ -52,7 +52,7 @@ class MyStyleOptionsTest extends WP_UnitTestCase {
 		$api_key = MyStyle_Options::get_api_key();
 
 		if ( defined( 'MYSTYLE_OVERRIDE_API_KEY' ) ) {
-			$this->assertContains( MYSTYLE_OVERRIDE_API_KEY, $api_key );
+			$this->assertStringContainsString( MYSTYLE_OVERRIDE_API_KEY, $api_key );
 		} else {
 			$this->assertEquals( 'test', $api_key );
 		}
@@ -71,7 +71,7 @@ class MyStyleOptionsTest extends WP_UnitTestCase {
 		$secret = MyStyle_Options::get_secret();
 
 		if ( defined( 'MYSTYLE_OVERRIDE_API_KEY' ) ) {
-			$this->assertContains( MYSTYLE_OVERRIDE_SECRET, $secret );
+			$this->assertStringContainsString( MYSTYLE_OVERRIDE_SECRET, $secret );
 		} else {
 			$this->assertEquals( 'test', $secret );
 		}

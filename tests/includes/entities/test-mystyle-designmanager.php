@@ -22,9 +22,9 @@ class MyStyleDesignManagerTest extends WP_UnitTestCase {
 	 * Overwrite the setUp function so that our custom tables will be persisted
 	 * to the test database.
 	 */
-	public function setUp() {
+	public function set_up() {
 		// Perform the actual task according to parent class.
-		parent::setUp();
+		parent::set_up();
 		// Remove filters that will create temporary tables. So that permanent tables will be created.
 		remove_filter( 'query', array( $this, '_create_temporary_tables' ) );
 		remove_filter( 'query', array( $this, '_drop_temporary_tables' ) );
@@ -36,10 +36,10 @@ class MyStyleDesignManagerTest extends WP_UnitTestCase {
 	/**
 	 * Overwrite the tearDown function to remove our custom tables.
 	 */
-	public function tearDown() {
+	public function tear_down() {
 		global $wpdb;
 		// Perform the actual task according to parent class.
-		parent::tearDown();
+		parent::tear_down();
 
 		// Drop the tables that we created.
 		$wpdb->query( 'DROP TABLE IF EXISTS ' . MyStyle_Design::get_table_name() );
@@ -157,7 +157,7 @@ class MyStyleDesignManagerTest extends WP_UnitTestCase {
 	 * accessing a private design and unidentified ( no user passed ).
 	 */
 	public function test_get_private_design_when_unauthorized() {
-		$this->setExpectedException( 'MyStyle_Unauthorized_Exception' );
+		$this->expectException( 'MyStyle_Unauthorized_Exception' );
 
 		$design_id = 1;
 		$user_id   = 1;
@@ -179,7 +179,7 @@ class MyStyleDesignManagerTest extends WP_UnitTestCase {
 	 * accessing a private design that isn't the user's.
 	 */
 	public function test_get_private_design_when_forbidden() {
-		$this->setExpectedException( 'MyStyle_Forbidden_Exception' );
+		$this->expectException( 'MyStyle_Forbidden_Exception' );
 
 		$design_id = 1;
 		$user_id   = 1;

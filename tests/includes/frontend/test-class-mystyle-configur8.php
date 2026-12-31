@@ -21,9 +21,9 @@ class Test_MyStyle_Configur8 extends WP_UnitTestCase {
 	 * Overwrite the setUp function so that our custom tables will be persisted
 	 * to the test database.
 	 */
-	public function setUp() {
+	public function set_up() {
 		// Perform the actual task according to parent class.
-		parent::setUp();
+		parent::set_up();
 
 		// Create the tables.
 		MyStyle_Install::create_tables();
@@ -34,10 +34,10 @@ class Test_MyStyle_Configur8 extends WP_UnitTestCase {
 	 *
 	 * @global $wpdb
 	 */
-	public function tearDown() {
+	public function tear_down() {
 		global $wpdb;
 		// Perform the actual task according to parent class.
-		parent::tearDown();
+		parent::tear_down();
 
 		// Drop the tables that we created.
 		$wpdb->query( 'DROP TABLE IF EXISTS ' . MyStyle_Design::get_table_name() );
@@ -130,7 +130,7 @@ class Test_MyStyle_Configur8 extends WP_UnitTestCase {
 		ob_end_clean();
 
 		// Assert that the SDK is output.
-		$this->assertContains( '<script', $outbound );
+		$this->assertStringContainsString( '<script', $outbound );
 	}
 
 	/**

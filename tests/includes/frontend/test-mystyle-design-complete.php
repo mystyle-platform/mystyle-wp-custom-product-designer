@@ -21,9 +21,9 @@ class MyStyleDesignCompleteTest extends WP_UnitTestCase {
 	 * Overwrite the setUp function so that our custom tables will be persisted
 	 * to the test database.
 	 */
-	public function setUp() {
+	public function set_up() {
 		// Perform the actual task according to parent class.
-		parent::setUp();
+		parent::set_up();
 
 		// Create the tables.
 		MyStyle_Install::create_tables();
@@ -32,10 +32,10 @@ class MyStyleDesignCompleteTest extends WP_UnitTestCase {
 	/**
 	 * Overwrite the tearDown function to remove our custom tables.
 	 */
-	public function tearDown() {
+	public function tear_down() {
 		global $wpdb;
 		// Perform the actual task according to parent class.
-		parent::tearDown();
+		parent::tear_down();
 
 		// Drop the tables that we created.
 		$wpdb->query( 'DROP TABLE IF EXISTS ' . MyStyle_Design::get_table_name() );
@@ -80,7 +80,7 @@ class MyStyleDesignCompleteTest extends WP_UnitTestCase {
 		$mystyle_design_complete->enqueue_scripts();
 
 		// Assert that the design-complete.js script is registered.
-		$this->assertContains(
+		$this->assertStringContainsString(
 			'mystyle-design-complete',
 			serialize( $wp_scripts ) // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
 		);

@@ -41,7 +41,7 @@ class MyStyleAddonsPageTest extends WP_UnitTestCase {
 		MyStyle_Addons_Page::get_instance()->render_page();
 		$outbound = ob_get_contents();
 		ob_end_clean();
-		$this->assertContains( 'MyStyle Add-ons', $outbound );
+		$this->assertStringContainsString( 'MyStyle Add-ons', $outbound );
 	}
 
 }

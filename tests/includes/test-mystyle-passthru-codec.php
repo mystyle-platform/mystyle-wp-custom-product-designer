@@ -16,9 +16,9 @@ class MyStylePassthruCodec extends WP_UnitTestCase {
 	 * Overwrite the setUp function so that our custom tables will be persisted
 	 * to the test database.
 	 */
-	public function setUp() {
+	public function set_up() {
 		// Perform the actual task according to parent class.
-		parent::setUp();
+		parent::set_up();
 
 		// Create the tables.
 		MyStyle_Install::create_tables();

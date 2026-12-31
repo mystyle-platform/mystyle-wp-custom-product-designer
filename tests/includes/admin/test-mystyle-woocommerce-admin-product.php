@@ -73,7 +73,7 @@ class MyStyleWooCommerceAdminProductTest extends WP_UnitTestCase {
 		$mystyle_wc_admin_product->add_product_data_tab();
 		$outbound = ob_get_contents();
 		ob_end_clean();
-		$this->assertContains( '<li class="mystyle_product_tab mystyle_product_options">', $outbound );
+		$this->assertStringContainsString( '<li class="mystyle_product_tab mystyle_product_options">', $outbound );
 	}
 
 	/**
@@ -95,7 +95,7 @@ class MyStyleWooCommerceAdminProductTest extends WP_UnitTestCase {
 		$mystyle_wc_admin_product->add_mystyle_data_panel();
 		$outbound = ob_get_contents();
 		ob_end_clean();
-		$this->assertContains( '<div id="mystyle_product_data" class="panel woocommerce_options_panel">', $outbound );
+		$this->assertStringContainsString( '<div id="mystyle_product_data" class="panel woocommerce_options_panel">', $outbound );
 	}
 
 	/**

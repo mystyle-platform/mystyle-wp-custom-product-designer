@@ -22,9 +22,9 @@ class MyStyleWpRestApiDesignControllerTest extends WP_UnitTestCase {
 	 * Overwrite the setUp function so that our custom tables will be persisted
 	 * to the test database.
 	 */
-	public function setUp() {
+	public function set_up() {
 		// Perform the actual task according to parent class.
-		parent::setUp();
+		parent::set_up();
 		// Remove filters that will create temporary tables. So that permanent tables will be created.
 		remove_filter( 'query', array( $this, '_create_temporary_tables' ) );
 		remove_filter( 'query', array( $this, '_drop_temporary_tables' ) );
@@ -38,10 +38,10 @@ class MyStyleWpRestApiDesignControllerTest extends WP_UnitTestCase {
 	 *
 	 * @global $wpdb
 	 */
-	public function tearDown() {
+	public function tear_down() {
 		global $wpdb;
 		// Perform the actual task according to parent class.
-		parent::tearDown();
+		parent::tear_down();
 
 		// Drop the tables that we created.
 		$wpdb->query( 'DROP TABLE IF EXISTS ' . MyStyle_Design::get_table_name() );

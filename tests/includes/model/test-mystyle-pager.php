@@ -83,7 +83,7 @@ class MyStylePagerTest extends WP_UnitTestCase {
 	 * accessing a non existent page.
 	 */
 	public function test_validate_for_invalid_page() {
-		$this->setExpectedException( 'MyStyle_Not_Found_Exception' );
+		$this->expectException( 'MyStyle_Not_Found_Exception' );
 
 		// Configure the pager.
 		$pager = new MyStyle_Pager();

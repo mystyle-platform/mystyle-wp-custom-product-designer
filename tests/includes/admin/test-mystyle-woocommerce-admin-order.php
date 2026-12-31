@@ -61,7 +61,7 @@ class MyStyleWooCommerceAdminOrderTest extends WP_UnitTestCase {
 		$mystyle_wc_admin_order->add_order_item_header();
 		$outbound = ob_get_contents();
 		ob_end_clean();
-		$this->assertContains( '<th class="item-mystyle">', $outbound );
+		$this->assertStringContainsString( '<th class="item-mystyle">', $outbound );
 	}
 
 	/**
@@ -77,7 +77,7 @@ class MyStyleWooCommerceAdminOrderTest extends WP_UnitTestCase {
 		$mystyle_wc_admin_order->admin_order_item_values( null, $item, 0 );
 		$outbound = ob_get_contents();
 		ob_end_clean();
-		$this->assertContains( '<td class="item-mystyle">', $outbound );
+		$this->assertStringContainsString( '<td class="item-mystyle">', $outbound );
 	}
 
 }

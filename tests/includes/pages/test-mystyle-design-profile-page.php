@@ -23,9 +23,9 @@ class MyStyleDesignProfilePageTest extends WP_UnitTestCase {
 	 * Overwrite the setUp function so that our custom tables will be persisted
 	 * to the test database.
 	 */
-	public function setUp() {
+	public function set_up() {
 		// Perform the actual task according to parent class.
-		parent::setUp();
+		parent::set_up();
 		// Remove filters that will create temporary tables. So that permanent
 		// tables will be created.
 		remove_filter( 'query', array( $this, '_create_temporary_tables' ) );
@@ -40,11 +40,11 @@ class MyStyleDesignProfilePageTest extends WP_UnitTestCase {
 	 *
 	 * @global $wpdb
 	 */
-	public function tearDown() {
+	public function tear_down() {
 		global $wpdb;
 
 		// Perform the actual task according to parent class.
-		parent::tearDown();
+		parent::tear_down();
 
 		// Drop the tables that we created.
 		$wpdb->query( 'DROP TABLE IF EXISTS ' . MyStyle_Design::get_table_name() );
@@ -161,7 +161,7 @@ class MyStyleDesignProfilePageTest extends WP_UnitTestCase {
 		$mystyle_design_profile_page = MyStyle_Design_Profile_Page::get_instance();
 
 		// Assert that no design is loaded.
-		$this->assertNull( null, $mystyle_design_profile_page->get_design() );
+		$this->assertNull( $mystyle_design_profile_page->get_design() );
 
 		// Assert that the http response code is set to 200.
 		$this->assertEquals( 200, $mystyle_design_profile_page->get_http_response_code() );
@@ -202,7 +202,7 @@ class MyStyleDesignProfilePageTest extends WP_UnitTestCase {
 		$mystyle_design_profile_page = MyStyle_Design_Profile_Page::get_instance();
 
 		// Assert that no design is loaded.
-		$this->assertNull( null, $mystyle_design_profile_page->get_design() );
+		$this->assertNull( $mystyle_design_profile_page->get_design() );
 
 		// Assert that the http response code is set to 404.
 		$this->assertEquals( 404, $mystyle_design_profile_page->get_http_response_code() );

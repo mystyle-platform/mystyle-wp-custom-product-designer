@@ -24,9 +24,9 @@ class MyStyleHandoffTest extends WP_UnitTestCase {
 	 * Overwrite the setUp function so that our custom tables will be persisted
 	 * to the test database.
 	 */
-	public function setUp() {
+	public function set_up() {
 		// Perform the actual task according to parent class.
-		parent::setUp();
+		parent::set_up();
 
 		// Create the tables.
 		MyStyle_Install::create_tables();
@@ -37,10 +37,10 @@ class MyStyleHandoffTest extends WP_UnitTestCase {
 	 *
 	 * @global $wpdb
 	 */
-	public function tearDown() {
+	public function tear_down() {
 		global $wpdb;
 		// Perform the actual task according to parent class.
-		parent::tearDown();
+		parent::tear_down();
 
 		// Drop the tables that we created.
 		$wpdb->query( 'DROP TABLE IF EXISTS ' . MyStyle_Design::get_table_name() );
@@ -72,7 +72,7 @@ class MyStyleHandoffTest extends WP_UnitTestCase {
 		$url = MyStyle_Handoff::get_url();
 
 		// Assert that the expected url is returned.
-		$this->assertContains( $expected_url, $url );
+		$this->assertStringContainsString( $expected_url, $url );
 	}
 
 	/**
@@ -96,7 +96,7 @@ class MyStyleHandoffTest extends WP_UnitTestCase {
 		$url = MyStyle_Handoff::get_url();
 
 		// Assert that the expected url is returned.
-		$this->assertContains( $expected_url, $url );
+		$this->assertStringContainsString( $expected_url, $url );
 
 		// Cleanup
 		unset( $_COOKIE['_icl_current_language'] );
@@ -174,7 +174,7 @@ class MyStyleHandoffTest extends WP_UnitTestCase {
 		$mystyle_handoff->handle();
 		$html = $mystyle_handoff->get_output();
 
-		$this->assertContains( '<h2>Access Denied</h2>', $html );
+		$this->assertStringContainsString( '<h2>Access Denied</h2>', $html );
 	}
 
 	/**
@@ -231,7 +231,7 @@ class MyStyleHandoffTest extends WP_UnitTestCase {
 		$html = $mystyle_handoff->get_output();
 
 		// Assert that the 'product added to cart' message is displayed.
-		$this->assertContains( 'Product added to cart', $html );
+		$this->assertStringContainsString( 'Product added to cart', $html );
 
 		// Assert that the session was persisted.
 		$this->assertTrue( $session->is_persistent() );
@@ -241,7 +241,7 @@ class MyStyleHandoffTest extends WP_UnitTestCase {
 
 		// Assert that the email was sent.
 		$this->assertEquals( 'Design Created!', $mail_message['subject'] );
-		$this->assertContains( 'http://', $mail_message['message'] );
+		$this->assertStringContainsString( 'http://', $mail_message['message'] );
 	}
 
 	/**
@@ -452,14 +452,14 @@ class MyStyleHandoffTest extends WP_UnitTestCase {
 		$html = $mystyle_handoff->get_output();
 
 		// Assert that the 'product added to cart' message is displayed.
-		$this->assertContains( 'Product added to cart', $html );
+		$this->assertStringContainsString( 'Product added to cart', $html );
 
 		// Assert that add_to_cart was called.
 		$this->assertEquals( 1, $woocommerce->cart->add_to_cart_call_count );
 
 		// Assert that the email was sent.
 		$this->assertEquals( 'Design Created!', $mail_message['subject'] );
-		$this->assertContains( 'http://', $mail_message['message'] );
+		$this->assertStringContainsString( 'http://', $mail_message['message'] );
 	}
 
 	/**
@@ -484,7 +484,7 @@ class MyStyleHandoffTest extends WP_UnitTestCase {
 		$html = $mystyle_handoff->get_output();
 
 		// Assert that the 'Access Denied' message is displayed.
-		$this->assertContains( 'Access Denied', $html );
+		$this->assertStringContainsString( 'Access Denied', $html );
 	}
 
 	/**
@@ -520,7 +520,7 @@ class MyStyleHandoffTest extends WP_UnitTestCase {
 		$html = $mystyle_handoff->get_output();
 
 		// Assert that the 'product added to cart' message is displayed.
-		$this->assertContains( 'Product added to cart', $html );
+		$this->assertStringContainsString( 'Product added to cart', $html );
 	}
 
 	/**
@@ -559,7 +559,7 @@ class MyStyleHandoffTest extends WP_UnitTestCase {
 		$html = $mystyle_handoff->get_output();
 
 		// Assert that the redirect url is included in the returned html.
-		$this->assertContains(
+		$this->assertStringContainsString(
 			'http://www.example.com?foo=bar&design_id=1&design_complete=1',
 			$html
 		);

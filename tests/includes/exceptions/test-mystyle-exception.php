@@ -23,7 +23,7 @@ class MyStyleExceptionTest extends WP_UnitTestCase {
 	 * @throws MyStyle_Exception Throws a MyStyle_Exception in order to test it.
 	 */
 	public function test_throw_exception() {
-		$this->setExpectedException( 'MyStyle_Exception' );
+		$this->expectException( 'MyStyle_Exception' );
 
 		throw new MyStyle_Exception( 'MyStyle Exception Message', 500 );
 	}

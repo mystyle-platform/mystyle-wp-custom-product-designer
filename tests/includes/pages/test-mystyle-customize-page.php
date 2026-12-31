@@ -173,10 +173,10 @@ class MyStyleCustomizePageTest extends WP_UnitTestCase {
 		$url = MyStyle_Customize_Page::get_design_url( $design );
 
 		// Assert that the expected page_id parameter is included in the url.
-		$this->assertContains( 'page_id=' . MyStyle_Customize_Page::get_id(), $url );
+		$this->assertStringContainsString( 'page_id=' . MyStyle_Customize_Page::get_id(), $url );
 
 		// Assert that the expected design_id parameter is included in the url.
-		$this->assertContains( 'design_id=' . $design->get_design_id(), $url );
+		$this->assertStringContainsString( 'design_id=' . $design->get_design_id(), $url );
 	}
 
 	/**
@@ -261,7 +261,7 @@ class MyStyleCustomizePageTest extends WP_UnitTestCase {
 		$returned_classes = MyStyle_Customize_Page::get_instance()->enqueue_scripts();
 
 		// Assert that the customize.js script is registered.
-		$this->assertContains(
+		$this->assertStringContainsString(
 			'mystyle-customize',
 			serialize( $wp_scripts ) // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
 		);

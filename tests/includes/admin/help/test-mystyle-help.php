@@ -57,7 +57,7 @@ class MyStyleHelpTest extends WP_UnitTestCase {
 
 		// Assert that the MyStyle settings help is not in the screen.
 		// phpcs:disable
-		$this->assertNotContains(
+		$this->assertStringNotContainsString(
 			'MyStyle Custom Product Designer Help',
 			json_encode( $screen->get_help_tabs() )
 		);
@@ -68,7 +68,7 @@ class MyStyleHelpTest extends WP_UnitTestCase {
 
 		// Asset that the MyStyle plugin help is now in the screen.
 		// phpcs:disable
-		$this->assertContains(
+		$this->assertStringContainsString(
 			'MyStyle Custom Product Designer Help',
 			json_encode( $screen->get_help_tabs() )
 		);
@@ -100,7 +100,7 @@ class MyStyleHelpTest extends WP_UnitTestCase {
 
 		// Assert that the MyStyle plugin help is not in the screen.
 		// phpcs:disable
-		$this->assertNotContains(
+		$this->assertStringNotContainsString(
 			'MyStyle Custom Product Designer Help',
 			json_encode( $screen->get_help_tabs() )
 		);

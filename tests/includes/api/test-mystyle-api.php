@@ -22,7 +22,7 @@ class MyStyleAPITest extends WP_UnitTestCase {
 	/**
 	 * The tearDown function. Called by phpUnit after each test.
 	 */
-	public function tearDown() {
+	public function tear_down() {
 		remove_filter( 'pre_http_request', array( 'MyStyle_MockAPI', 'mock_api_call' ) );
 	}
 

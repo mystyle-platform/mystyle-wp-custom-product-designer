@@ -71,7 +71,7 @@ class MyStyleAdminTest extends WP_UnitTestCase {
 		$mystyle_admin->admin_notices();
 		$outbound = ob_get_contents();
 		ob_end_clean();
-		$this->assertContains( 'Upgraded version from', $outbound );
+		$this->assertStringContainsString( 'Upgraded version from', $outbound );
 	}
 
 }

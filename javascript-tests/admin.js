@@ -1,28 +1,25 @@
 /**
  * Tests the admin.js script.
  */
-describe( 'admin.js ', function() {
+const assert = require( 'node:assert/strict' );
+const { describe, it } = require( 'node:test' );
+const loadScript = require( './helpers/load-script' );
 
-    /**
-     * Test the mystyleTogglePanelVis function.
-     */
-    describe( 'mystyleTogglePanelVis', function() {
+describe( 'admin.js', () => {
+	describe( 'mystyleTogglePanelVis', () => {
+		it( 'should toggle the visibility off', () => {
+			const { jQuery, mystyleTogglePanelVis } = loadScript(
+				'admin.js',
+				'<div id="mystyle-panel-1"><div id="mystyle-toggle-handle-1"></div></div>'
+			);
 
-        it( 'should toggle the visibility off', function() {
+			// Assert that the panel is visible.
+			assert.equal( jQuery( '#mystyle-panel-1' ).css( 'display' ), 'block' );
 
-			// Add a mock tag to the DOM.
-            jQuery( 'body' ).append( '<div id="mystyle-panel-1"><div id="mystyle-toggle-handle-1"></div></div>' );
-
-			// Assert that the panel is visable.
-            jQuery( '#mystyle-panel-1' ).css( 'display' ).should.equal( 'block' );
-
-			// Call the function.
 			mystyleTogglePanelVis( 1 );
 
 			// Assert that the panel is now hidden.
-            jQuery( '#mystyle-panel-1' ).css( 'display' ).should.equal( 'none' );
-        });
-
-    });
-
+			assert.equal( jQuery( '#mystyle-panel-1' ).css( 'display' ), 'none' );
+		});
+	});
 });
