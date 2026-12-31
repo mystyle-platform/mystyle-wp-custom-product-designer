@@ -28,7 +28,9 @@ abstract class MyStyle_DesignManager extends \MyStyle_EntityManager {
 			'manage_woocommerce',
 		);
 
-		if ( $design->get_user_id() === $user->ID ) {
+		// Note: guest designs and logged out visitors both have a user id of 0,
+		// that doesn't make the visitor the owner.
+		if ( ( 0 !== $user->ID ) && ( $design->get_user_id() === $user->ID ) ) {
 			return true;
 		} else {
 			foreach ( $authorized_caps as $cap ) {
