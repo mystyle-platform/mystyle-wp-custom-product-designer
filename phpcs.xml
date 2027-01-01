@@ -24,7 +24,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="mystyle" />
+				<element value="mystyle-custom-product-designer" />
 			</property>
 		</properties>
 	</rule>

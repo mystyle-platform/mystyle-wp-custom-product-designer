@@ -137,7 +137,7 @@ class MyStyle_Customize_Page {
 
 		if ( ! $updated ) {
 			wp_delete_post( $page_id );
-			throw new MyStyle_Exception( __( 'Could not store page id.', 'mystyle' ), 500 );
+			throw new MyStyle_Exception( __( 'Could not store page id.', 'mystyle-custom-product-designer' ), 500 );
 		}
 
 		return $page_id;
@@ -154,7 +154,7 @@ class MyStyle_Customize_Page {
 		// Get the page id of the Customize page.
 		$options = get_option( MYSTYLE_OPTIONS_NAME, array() );
 		if ( ! isset( $options[ MYSTYLE_CUSTOMIZE_PAGEID_NAME ] ) ) {
-			throw new MyStyle_Exception( __( 'Customize Page is Missing! Please use the "Fix Customize Page Tool" on the MyStyle Settings page to fix.', 'mystyle' ), 404 );
+			throw new MyStyle_Exception( __( 'Customize Page is Missing! Please use the "Fix Customize Page Tool" on the MyStyle Settings page to fix.', 'mystyle-custom-product-designer' ), 404 );
 		}
 		$page_id = $options[ MYSTYLE_CUSTOMIZE_PAGEID_NAME ];
 

@@ -52,17 +52,17 @@ class MyStyle_Design_Tag_Taxonomy {
 		register_taxonomy(
 			MYSTYLE_TAXONOMY_NAME, 'design', array(
 				'labels'       => array(
-					'name'              => _x( 'Design Tags', 'taxonomy general name', 'mystyle' ),
-					'singular_name'     => _x( 'Design Tag', 'taxonomy singular name', 'mystyle' ),
-					'search_items'      => __( 'Search Design Tags', 'mystyle' ),
-					'all_items'         => __( 'All Design Tags', 'mystyle' ),
-					'parent_item'       => __( 'Parent Design Tag', 'mystyle' ),
-					'parent_item_colon' => __( 'Parent Design Tag:', 'mystyle' ),
-					'edit_item'         => __( 'Edit Design Tag', 'mystyle' ),
-					'update_item'       => __( 'Update Design Tag', 'mystyle' ),
-					'add_new_item'      => __( 'Add New Design Tag', 'mystyle' ),
-					'new_item_name'     => __( 'New Design Tag Name', 'mystyle' ),
-					'menu_name'         => __( 'Design Tags', 'mystyle' ),
+					'name'              => _x( 'Design Tags', 'taxonomy general name', 'mystyle-custom-product-designer' ),
+					'singular_name'     => _x( 'Design Tag', 'taxonomy singular name', 'mystyle-custom-product-designer' ),
+					'search_items'      => __( 'Search Design Tags', 'mystyle-custom-product-designer' ),
+					'all_items'         => __( 'All Design Tags', 'mystyle-custom-product-designer' ),
+					'parent_item'       => __( 'Parent Design Tag', 'mystyle-custom-product-designer' ),
+					'parent_item_colon' => __( 'Parent Design Tag:', 'mystyle-custom-product-designer' ),
+					'edit_item'         => __( 'Edit Design Tag', 'mystyle-custom-product-designer' ),
+					'update_item'       => __( 'Update Design Tag', 'mystyle-custom-product-designer' ),
+					'add_new_item'      => __( 'Add New Design Tag', 'mystyle-custom-product-designer' ),
+					'new_item_name'     => __( 'New Design Tag Name', 'mystyle-custom-product-designer' ),
+					'menu_name'         => __( 'Design Tags', 'mystyle-custom-product-designer' ),
 				),
 				// Control the slugs used for this taxonomy.
 				'rewrite'      => array(
@@ -87,7 +87,7 @@ class MyStyle_Design_Tag_Taxonomy {
 	public static function search( $s ) {
 		$taxonomy = MYSTYLE_TAXONOMY_NAME;
 
-		$comma = _x( ',', 'tag delimiter', 'mystyle' );
+		$comma = _x( ',', 'tag delimiter', 'mystyle-custom-product-designer' );
 		if ( ',' !== $comma ) {
 			$s = str_replace( $comma, ',', $s );
 		}

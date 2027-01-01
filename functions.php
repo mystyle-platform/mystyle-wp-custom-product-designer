@@ -91,7 +91,7 @@ function mystyle_get_template(
 
 	if ( ! file_exists( $located ) ) {
 		/* translators: %s template */
-		_doing_it_wrong( __FUNCTION__, sprintf( __( '%s does not exist.', 'mystyle' ), '<code>' . $located . '</code>' ), '2.1' ); // phpcs:ignore WordPress.XSS.EscapeOutput.OutputNotEscaped
+		_doing_it_wrong( __FUNCTION__, sprintf( __( '%s does not exist.', 'mystyle-custom-product-designer' ), '<code>' . $located . '</code>' ), '2.1' ); // phpcs:ignore WordPress.XSS.EscapeOutput.OutputNotEscaped
 		return;
 	}
 

@@ -294,7 +294,7 @@ add_settings_field(
 				<?php settings_fields( 'mystyle_options' ); ?>
 				<?php MyStyle_Admin::do_settings_sections( 'mystyle_options' ); ?>
 				<p class="submit">
-					<input type="submit" name="Submit" id="submit" class="button button-primary" value="<?php esc_attr_e( 'Save Changes', 'mystyle' ); ?>" />
+					<input type="submit" name="Submit" id="submit" class="button button-primary" value="<?php esc_attr_e( 'Save Changes', 'mystyle-custom-product-designer' ); ?>" />
 				</p>
 			</form>
 			<br/>
@@ -302,13 +302,13 @@ add_settings_field(
 				<?php do_settings_sections( 'mystyle_tools' ); ?>
 				<form action="<?php echo esc_url( 'admin.php?page=mystyle&action=fix_customize_page&_wpnonce=' . wp_create_nonce( 'mystyle-admin-action' ) ); ?>" method="post">
 					<p class="submit">
-						<input type="submit" name="Submit" id="submit_fix_customize_page" class="button button-primary" value="<?php esc_attr_e( 'Fix Customize Page', 'mystyle' ); ?>" /><br/>
+						<input type="submit" name="Submit" id="submit_fix_customize_page" class="button button-primary" value="<?php esc_attr_e( 'Fix Customize Page', 'mystyle-custom-product-designer' ); ?>" /><br/>
 						<small>This tool will attempt to fix the Customize page. This may involve creating, recreating, or restoring the page.</small>
 					</p>
 				</form>
 				<form action="admin.php?page=mystyle&action=fix_design_profile_page&_wpnonce=<?php echo rawurlencode( wp_create_nonce( 'mystyle-admin-action' ) ); ?>" method="post">
 					<p class="submit">
-						<input type="submit" name="Submit" id="submit_fix_design_profile_page" class="button button-primary" value="<?php esc_attr_e( 'Fix Design Profile Page', 'mystyle' ); ?>" /><br/>
+						<input type="submit" name="Submit" id="submit_fix_design_profile_page" class="button button-primary" value="<?php esc_attr_e( 'Fix Design Profile Page', 'mystyle-custom-product-designer' ); ?>" /><br/>
 						<small>This tool will attempt to fix the Design page. This may involve creating, recreating, or restoring the page.</small>
 					</p>
 				</form>
