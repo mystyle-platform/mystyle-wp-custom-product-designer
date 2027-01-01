@@ -50,17 +50,17 @@ class MyStyle_Design_Collection_Taxonomy {
 		register_taxonomy(
 			MYSTYLE_COLLECTION_NAME, 'design', array(
 				'labels'       => array(
-					'name'              => _x( 'Design Collections', 'taxonomy general name', 'mystyle' ),
-					'singular_name'     => _x( 'Design Collection', 'taxonomy singular name', 'mystyle' ),
-					'search_items'      => __( 'Search Design Collections', 'mystyle' ),
-					'all_items'         => __( 'All Design Collections', 'mystyle' ),
-					'parent_item'       => __( 'Parent Design Collection', 'mystyle' ),
-					'parent_item_colon' => __( 'Parent Design Collection:', 'mystyle' ),
-					'edit_item'         => __( 'Edit Design Collection', 'mystyle' ),
-					'update_item'       => __( 'Update Design Collection', 'mystyle' ),
-					'add_new_item'      => __( 'Add New Design Collection', 'mystyle' ),
-					'new_item_name'     => __( 'New Design Collection Name', 'mystyle' ),
-					'menu_name'         => __( 'Design Collections', 'mystyle' ),
+					'name'              => _x( 'Design Collections', 'taxonomy general name', 'mystyle-custom-product-designer' ),
+					'singular_name'     => _x( 'Design Collection', 'taxonomy singular name', 'mystyle-custom-product-designer' ),
+					'search_items'      => __( 'Search Design Collections', 'mystyle-custom-product-designer' ),
+					'all_items'         => __( 'All Design Collections', 'mystyle-custom-product-designer' ),
+					'parent_item'       => __( 'Parent Design Collection', 'mystyle-custom-product-designer' ),
+					'parent_item_colon' => __( 'Parent Design Collection:', 'mystyle-custom-product-designer' ),
+					'edit_item'         => __( 'Edit Design Collection', 'mystyle-custom-product-designer' ),
+					'update_item'       => __( 'Update Design Collection', 'mystyle-custom-product-designer' ),
+					'add_new_item'      => __( 'Add New Design Collection', 'mystyle-custom-product-designer' ),
+					'new_item_name'     => __( 'New Design Collection Name', 'mystyle-custom-product-designer' ),
+					'menu_name'         => __( 'Design Collections', 'mystyle-custom-product-designer' ),
 				),
 				// Control the slugs used for this taxonomy.
 				'rewrite'      => array(
@@ -85,7 +85,7 @@ class MyStyle_Design_Collection_Taxonomy {
 	public static function search( $s ) {
 		$taxonomy = MYSTYLE_COLLECTION_NAME;
 
-		$comma = _x( ',', 'tag delimiter', 'mystyle' );
+		$comma = _x( ',', 'tag delimiter', 'mystyle-custom-product-designer' );
 		if ( ',' !== $comma ) {
 			$s = str_replace( $comma, ',', $s );
 		}

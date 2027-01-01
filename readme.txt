@@ -2,11 +2,11 @@
 Contributors: mystyleplatform
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
-Tags: customization, designer, personalization, product-preview, woocommerce, custom product, product designer, Post, plugin, admin, posts, shortcode, images, page, image
-Requires at least: 3.3
+Tags: product designer, custom product, personalization, customization, woocommerce
+Requires at least: 4.7
 Tested up to: 7.2
 Requires PHP: 5.3
-Stable tag: 3.21.10
+Stable tag: 3.21.11
 
 The MyStyle Custom Product Designer allows your website visitors to design, customize & personalize, and purchase your WooCommerce products.
 
@@ -116,6 +116,11 @@ The MyStyle Custom Product Designer requires that you have WordPress with the Wo
 – displays a list of design collections with a few design thumbs per collection
 
 == Changelog ==
+= 3.21.11 =
+* Prepared the plugin for translation on WordPress.org. The text domain is now "mystyle-custom-product-designer".
+* The plugin now states the WordPress version it needs: 4.7 or higher.
+* Shortened the plugin tags to five.
+
 = 3.21.10 =
 * Tested with WordPress 7.2 and WooCommerce 11.4.2.
 

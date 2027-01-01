@@ -90,9 +90,9 @@ class MyStyle_WooCommerce_Admin_Product {
 				woocommerce_wp_checkbox(
 					array(
 						'id'          => '_mystyle_enabled',
-						'label'       => __( 'Make Customizable?', 'mystyle' ),
+						'label'       => __( 'Make Customizable?', 'mystyle-custom-product-designer' ),
 						'desc_tip'    => 'true',
-						'description' => __( 'Enable this option to make the product customizable.', 'mystyle' ),
+						'description' => __( 'Enable this option to make the product customizable.', 'mystyle-custom-product-designer' ),
 						'value'       => $mystyle_enabled,
 					)
 				);
@@ -100,9 +100,9 @@ class MyStyle_WooCommerce_Admin_Product {
 				woocommerce_wp_checkbox(
 					array(
 						'id'          => '_mystyle_add_to_cart_enabled',
-						'label'       => __( 'Enable Purchase as-is button', 'mystyle' ),
+						'label'       => __( 'Enable Purchase as-is button', 'mystyle-custom-product-designer' ),
 						'desc_tip'    => 'true',
-						'description' => __( 'Enable this option to allow the purchase without customization.', 'mystyle' ),
+						'description' => __( 'Enable this option to allow the purchase without customization.', 'mystyle-custom-product-designer' ),
 						'value'       => $mystyle_add_to_cart_enabled,
 					)
 				);
@@ -110,10 +110,10 @@ class MyStyle_WooCommerce_Admin_Product {
 				woocommerce_wp_text_input(
 					array(
 						'id'          => '_mystyle_template_id',
-						'label'       => __( 'MyStyle Template ID', 'mystyle' ),
+						'label'       => __( 'MyStyle Template ID', 'mystyle-custom-product-designer' ),
 						'placeholder' => '',
 						'desc_tip'    => 'true',
-						'description' => __( 'Enter the MyStyle Template Id for the product. For an example template, you can use Template Id 70.', 'mystyle' ),
+						'description' => __( 'Enter the MyStyle Template Id for the product. For an example template, you can use Template Id 70.', 'mystyle-custom-product-designer' ),
 						'value'       => $template_id,
 					)
 				);
@@ -136,9 +136,9 @@ class MyStyle_WooCommerce_Admin_Product {
 					woocommerce_wp_checkbox(
 						array(
 							'id'          => '_mystyle_custom_template',
-							'label'       => __( 'Use Custom Template', 'mystyle' ),
+							'label'       => __( 'Use Custom Template', 'mystyle-custom-product-designer' ),
 							'desc_tip'    => 'true',
-							'description' => __( 'Enable this option to use a custom design template.', 'mystyle' ),
+							'description' => __( 'Enable this option to use a custom design template.', 'mystyle-custom-product-designer' ),
 							'value'       => $mystyle_custom_template,
 						)
 					);
@@ -146,10 +146,10 @@ class MyStyle_WooCommerce_Admin_Product {
 					woocommerce_wp_text_input(
 						array(
 							'id'          => '_mystyle_custom_template_width',
-							'label'       => __( 'Custom Template Width (inches)', 'mystyle' ),
+							'label'       => __( 'Custom Template Width (inches)', 'mystyle-custom-product-designer' ),
 							'placeholder' => '',
 							'desc_tip'    => 'true',
-							'description' => __( 'Enter custom template width in inches', 'mystyle' ),
+							'description' => __( 'Enter custom template width in inches', 'mystyle-custom-product-designer' ),
 							'value'       => $mystyle_custom_template_width,
 						)
 					);
@@ -157,10 +157,10 @@ class MyStyle_WooCommerce_Admin_Product {
 					woocommerce_wp_text_input(
 						array(
 							'id'          => '_mystyle_custom_template_height',
-							'label'       => __( 'Custom Template Height (inches)', 'mystyle' ),
+							'label'       => __( 'Custom Template Height (inches)', 'mystyle-custom-product-designer' ),
 							'placeholder' => '',
 							'desc_tip'    => 'true',
-							'description' => __( 'Enter custom template height in inches', 'mystyle' ),
+							'description' => __( 'Enter custom template height in inches', 'mystyle-custom-product-designer' ),
 							'value'       => $mystyle_custom_template_height,
 						)
 					);
@@ -168,10 +168,10 @@ class MyStyle_WooCommerce_Admin_Product {
 					woocommerce_wp_select(
 						array(
 							'id'          => '_mystyle_custom_template_shape',
-							'label'       => __( 'Custom Template Shape', 'mystyle' ),
+							'label'       => __( 'Custom Template Shape', 'mystyle-custom-product-designer' ),
 							'placeholder' => 'rectangle',
 							'desc_tip'    => 'true',
-							'description' => __( 'Select the custom template shape', 'mystyle' ),
+							'description' => __( 'Select the custom template shape', 'mystyle-custom-product-designer' ),
 							'value'       => $mystyle_custom_template_shape,
 							'options'     => array(
 								'rectangle' => 'RECTANGLE',
@@ -183,7 +183,7 @@ class MyStyle_WooCommerce_Admin_Product {
 					woocommerce_wp_text_input(
 						array(
 							'id'          => '_mystyle_custom_template_color',
-							'label'       => __( 'Custom Template Color', 'mystyle' ),
+							'label'       => __( 'Custom Template Color', 'mystyle-custom-product-designer' ),
 							'placeholder' => '',
 							'desc_tip'    => 'false',
 							'value'       => $mystyle_custom_template_color,
@@ -193,7 +193,7 @@ class MyStyle_WooCommerce_Admin_Product {
 					woocommerce_wp_text_input(
 						array(
 							'id'          => '_mystyle_custom_template_default_text_color',
-							'label'       => __( 'Default Text Color', 'mystyle' ),
+							'label'       => __( 'Default Text Color', 'mystyle-custom-product-designer' ),
 							'placeholder' => '',
 							'desc_tip'    => 'false',
 							'value'       => $mystyle_custom_template_default_text_color,
@@ -203,9 +203,9 @@ class MyStyle_WooCommerce_Admin_Product {
 					woocommerce_wp_checkbox(
 						array(
 							'id'          => '_mystyle_custom_template_boxshadow',
-							'label'       => __( 'Enable Custom Template Box Shadow', 'mystyle' ),
+							'label'       => __( 'Enable Custom Template Box Shadow', 'mystyle-custom-product-designer' ),
 							'desc_tip'    => 'true',
-							'description' => __( 'Enable a custom template Box Shadow.', 'mystyle' ),
+							'description' => __( 'Enable a custom template Box Shadow.', 'mystyle-custom-product-designer' ),
 							'value'       => $mystyle_custom_template_boxshadow,
 						)
 					);
@@ -229,10 +229,10 @@ class MyStyle_WooCommerce_Admin_Product {
 					woocommerce_wp_text_input(
 						array(
 							'id'          => '_mystyle_custom_template_bleed',
-							'label'       => __( 'Custom Template Bleed Size Per Edge (BETA)', 'mystyle' ),
+							'label'       => __( 'Custom Template Bleed Size Per Edge (BETA)', 'mystyle-custom-product-designer' ),
 							'placeholder' => '',
 							'desc_tip'    => 'true',
-							'description' => __( 'Enter a bleed size per edge in inches', 'mystyle' ),
+							'description' => __( 'Enter a bleed size per edge in inches', 'mystyle-custom-product-designer' ),
 							'value'       => $mystyle_custom_template_bleed,
 						)
 					);
@@ -240,10 +240,10 @@ class MyStyle_WooCommerce_Admin_Product {
 					woocommerce_wp_text_input(
 						array(
 							'id'          => '_mystyle_design_id',
-							'label'       => __( 'MyStyle Design ID', 'mystyle' ),
+							'label'       => __( 'MyStyle Design ID', 'mystyle-custom-product-designer' ),
 							'placeholder' => '',
 							'desc_tip'    => 'true',
-							'description' => __( 'Enter a MyStyle Design ID for the product to always start with.  You can get a design ID for any design your site has made by using the Design Manager (add-on).', 'mystyle' ),
+							'description' => __( 'Enter a MyStyle Design ID for the product to always start with.  You can get a design ID for any design your site has made by using the Design Manager (add-on).', 'mystyle-custom-product-designer' ),
 							'value'       => $mystyle_design_id,
 						)
 					);
@@ -251,10 +251,10 @@ class MyStyle_WooCommerce_Admin_Product {
 					woocommerce_wp_text_input(
 						array(
 							'id'          => '_mystyle_customizer_ux',
-							'label'       => __( 'Alternate Customizer UX', 'mystyle' ),
+							'label'       => __( 'Alternate Customizer UX', 'mystyle-custom-product-designer' ),
 							'placeholder' => '',
 							'desc_tip'    => 'true',
-							'description' => __( 'Alternate UX must be set up special for your site. Do not use this unless you have a custom UX variant developed.', 'mystyle' ),
+							'description' => __( 'Alternate UX must be set up special for your site. Do not use this unless you have a custom UX variant developed.', 'mystyle-custom-product-designer' ),
 							'value'       => $customizer_ux,
 						)
 					);
@@ -262,10 +262,10 @@ class MyStyle_WooCommerce_Admin_Product {
 					woocommerce_wp_text_input(
 						array(
 							'id'          => '_mystyle_customizer_redirect',
-							'label'       => __( 'Alternate Customizer Redirect URL ', 'mystyle' ),
+							'label'       => __( 'Alternate Customizer Redirect URL ', 'mystyle-custom-product-designer' ),
 							'placeholder' => '',
 							'desc_tip'    => 'true',
-							'description' => __( 'There is also a global setting that controls this for all products. This setting will override the global setting optionally if it is set here. Leave blank to disable (default).', 'mystyle' ),
+							'description' => __( 'There is also a global setting that controls this for all products. This setting will override the global setting optionally if it is set here. Leave blank to disable (default).', 'mystyle-custom-product-designer' ),
 							'value'       => $customizer_redirect,
 						)
 					);
@@ -273,10 +273,10 @@ class MyStyle_WooCommerce_Admin_Product {
 					woocommerce_wp_select(
 						array(
 							'id'          => '_mystyle_print_type',
-							'label'       => __( 'Print Output Override', 'mystyle' ),
+							'label'       => __( 'Print Output Override', 'mystyle-custom-product-designer' ),
 							'placeholder' => 'DEFAULT',
 							'desc_tip'    => 'true',
-							'description' => __( 'This will override the product print output type setting.', 'mystyle' ),
+							'description' => __( 'This will override the product print output type setting.', 'mystyle-custom-product-designer' ),
 							'value'       => $mystyle_print_type,
 							'options'     => array(
 								'DEFAULT'        => 'DEFAULT',
@@ -292,9 +292,9 @@ class MyStyle_WooCommerce_Admin_Product {
                     woocommerce_wp_checkbox(
 						array(
 							'id'          => '_mystyle_3d_view_enabled',
-							'label'       => __( 'Enable 3D View?', 'mystyle' ),
+							'label'       => __( 'Enable 3D View?', 'mystyle-custom-product-designer' ),
 							'desc_tip'    => 'true',
-							'description' => __( 'Enable this option to turn the 3D Viewer feature on for this product.', 'mystyle' ),
+							'description' => __( 'Enable this option to turn the 3D Viewer feature on for this product.', 'mystyle-custom-product-designer' ),
 							'value'       => $mystyle_3d_view_enabled,
 						)
 					);
@@ -302,10 +302,10 @@ class MyStyle_WooCommerce_Admin_Product {
                     woocommerce_wp_text_input(
 						array(
 							'id'          => '_mystyle_3d_depth',
-							'label'       => __( '3D View Depth (inches)', 'mystyle' ),
+							'label'       => __( '3D View Depth (inches)', 'mystyle-custom-product-designer' ),
 							'placeholder' => 'Example "1"',
 							'desc_tip'    => 'true',
-							'description' => __( 'Enter the 3D Viewer depth (Z axis) in inches', 'mystyle' ),
+							'description' => __( 'Enter the 3D Viewer depth (Z axis) in inches', 'mystyle-custom-product-designer' ),
 							'value'       => ( $mystyle_3d_depth ? $mystyle_3d_depth : 0.1 ),
 						)
 					);
@@ -313,9 +313,9 @@ class MyStyle_WooCommerce_Admin_Product {
 					woocommerce_wp_checkbox(
 						array(
 							'id'          => '_mystyle_configur8_enabled',
-							'label'       => __( 'Enable Configur8? (BETA)', 'mystyle' ),
+							'label'       => __( 'Enable Configur8? (BETA)', 'mystyle-custom-product-designer' ),
 							'desc_tip'    => 'true',
-							'description' => __( 'Enable this option to turn the Configur8 feature on for this product. The "Enable Configure8" setting works independently of the "Make Customizable" setting.', 'mystyle' ),
+							'description' => __( 'Enable this option to turn the Configur8 feature on for this product. The "Enable Configure8" setting works independently of the "Make Customizable" setting.', 'mystyle-custom-product-designer' ),
 							'value'       => $mystyle_configur8_enabled,
 						)
 					);

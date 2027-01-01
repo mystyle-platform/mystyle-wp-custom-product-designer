@@ -1,3 +1,8 @@
+= 3.21.11 =
+* Prepared the plugin for translation on WordPress.org. The text domain is now "mystyle-custom-product-designer".
+* The plugin now states the WordPress version it needs: 4.7 or higher.
+* Shortened the plugin tags to five.
+
 = 3.21.10 =
 * Tested with WordPress 7.2 and WooCommerce 11.4.2.
 

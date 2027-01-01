@@ -381,7 +381,7 @@ class MyStyle_Design_Profile_Page {
 
 		if ( ! $updated ) {
 			wp_delete_post( $page_id );
-			throw new MyStyle_Exception( __( 'Could not store page id.', 'mystyle' ), 500 );
+			throw new MyStyle_Exception( __( 'Could not store page id.', 'mystyle-custom-product-designer' ), 500 );
 		}
 
 		return $page_id;
@@ -627,7 +627,7 @@ class MyStyle_Design_Profile_Page {
 		// Get the page id of the Design Profile page.
 		$options = get_option( MYSTYLE_OPTIONS_NAME, array() );
 		if ( ! isset( $options[ MYSTYLE_DESIGN_PROFILE_PAGEID_NAME ] ) ) {
-			throw new MyStyle_Exception( __( 'Design Profile Page is Missing! Please use the "Fix Design Profile Page Tool" on the MyStyle Settings page to fix.', 'mystyle' ), 404 );
+			throw new MyStyle_Exception( __( 'Design Profile Page is Missing! Please use the "Fix Design Profile Page Tool" on the MyStyle Settings page to fix.', 'mystyle-custom-product-designer' ), 404 );
 		}
 		$page_id = $options[ MYSTYLE_DESIGN_PROFILE_PAGEID_NAME ];
 

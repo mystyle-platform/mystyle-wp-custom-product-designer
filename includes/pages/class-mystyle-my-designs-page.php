@@ -139,7 +139,7 @@ class MyStyle_My_Designs_Page {
 	 */
 	public function my_account_menu_items( $items ) {
 		$new_items               = array();
-		$new_items['my-designs'] = __( 'My Designs', 'mystyle' );
+		$new_items['my-designs'] = __( 'My Designs', 'mystyle-custom-product-designer' );
 
 		return $this->insert_after_helper( $items, $new_items, 'dashboard' );
 	}
@@ -282,7 +282,7 @@ class MyStyle_My_Designs_Page {
 
 		if ( $is_endpoint && ! is_admin() && is_main_query() && in_the_loop() && is_account_page() ) {
 			// New page title.
-			$title = __( 'My Designs', 'mystyle' );
+			$title = __( 'My Designs', 'mystyle-custom-product-designer' );
 
 			remove_filter( 'the_title', array( &$this, 'filter_title' ) );
 		}

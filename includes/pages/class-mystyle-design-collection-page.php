@@ -252,7 +252,7 @@ function wpse46249_filter_wp_title( $title, $id ) {
 
 		if ( ! $updated ) {
 			wp_delete_post( $post_id );
-			throw new MyStyle_Exception( __( 'Could not store page id.', 'mystyle' ), 500 );
+			throw new MyStyle_Exception( __( 'Could not store page id.', 'mystyle-custom-product-designer' ), 500 );
 		}
 
 		return $post_id;
@@ -285,7 +285,7 @@ function wpse46249_filter_wp_title( $title, $id ) {
 
 		if ( ! $updated ) {
 			wp_delete_post( $post_id );
-			throw new MyStyle_Exception( __( 'Could not store index page id.', 'mystyle' ), 500 );
+			throw new MyStyle_Exception( __( 'Could not store index page id.', 'mystyle-custom-product-designer' ), 500 );
 		}
         
 		return $post_id;

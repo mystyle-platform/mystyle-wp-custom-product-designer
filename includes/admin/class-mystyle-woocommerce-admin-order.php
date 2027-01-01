@@ -39,7 +39,7 @@ class MyStyle_WooCommerce_Admin_Order {
 	 */
 	public function add_order_item_header() {
 		?>
-		<th class="item-mystyle"><?php esc_html_e( 'MyStyle', 'mystyle' ); ?></th>
+		<th class="item-mystyle"><?php esc_html_e( 'MyStyle', 'mystyle-custom-product-designer' ); ?></th>
 		<?php
 	}
 
