@@ -1,3 +1,6 @@
+= 3.21.10 =
+* Tested with WordPress 7.2 and WooCommerce 11.4.2.
+
 = 3.21.9 =
 * Added a "Choose from Existing Collections" link to the design page, for adding a design to a collection with one click.
 * Fixed tags and collections not being saved when they were removed and added again, or when their name was part of another one on the design.
